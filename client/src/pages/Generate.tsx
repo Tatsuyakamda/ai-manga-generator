@@ -28,6 +28,7 @@ export default function Generate() {
   const { isAuthenticated, loading } = useAuth();
   const [, navigate] = useLocation();
   const [text, setText] = useState("");
+  const [genre, setGenre] = useState<string>("");
 
   const generateMutation = trpc.manga.generate.useMutation({
     onSuccess: (data) => {
@@ -64,7 +65,7 @@ export default function Generate() {
       toast.error("原稿テキストを10文字以上入力してください");
       return;
     }
-    generateMutation.mutate({ text: text.trim() });
+    generateMutation.mutate({ text: text.trim(), genre: genre || undefined });
   };
 
   const charCount = text.length;
@@ -122,6 +123,25 @@ export default function Generate() {
               文字数が上限を超えています。50,000文字以内にしてください。
             </p>
           )}
+        </div>
+
+        {/* ジャンル選択 */}
+        <div className="bg-card border border-border rounded-2xl p-6 mb-6 shadow-sm">
+          <label className="font-semibold text-sm block mb-3">ジャンル（任意）</label>
+          <select
+            value={genre}
+            onChange={(e) => setGenre(e.target.value)}
+            disabled={generateMutation.isPending}
+            className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <option value="">ジャンルを選択（任意）</option>
+            <option value="education">education</option>
+            <option value="advertisement">advertisement</option>
+            <option value="horror">horror</option>
+            <option value="comedy">comedy</option>
+            <option value="story">story</option>
+            <option value="fantasy">fantasy</option>
+          </select>
         </div>
 
         {/* サンプルテキストボタン */}
