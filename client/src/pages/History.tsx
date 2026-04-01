@@ -134,6 +134,9 @@ export default function History() {
                     {project.totalPanels ? (
                       <p className="text-xs text-muted-foreground">{project.totalPanels}コマ</p>
                     ) : null}
+                    {project.genre && (
+                      <span className="text-xs text-muted-foreground">{project.genre}</span>
+                    )}
                     {project.errorMessage && (
                       <p className="text-xs text-destructive mt-1 truncate">{project.errorMessage}</p>
                     )}

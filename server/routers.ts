@@ -31,6 +31,7 @@ export const appRouter = router({
         const projectId = await createMangaProject({
           userId: ctx.user.id,
           originalText: input.text,
+          genre: input.genre,
           status: "pending",
         });
 

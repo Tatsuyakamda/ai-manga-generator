@@ -32,6 +32,7 @@ export const mangaProjects = mysqlTable("manga_projects", {
   // 完成した漫画プレビュー画像URL
   previewUrl: text("previewUrl"),
   totalPanels: int("totalPanels").default(0),
+  genre: varchar("genre", { length: 64 }),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
